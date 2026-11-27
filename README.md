@@ -56,6 +56,17 @@ You run on the inside wall of the tunnel, seen from behind. Steering runs you ro
 
 Every level is faster. Level 2 brings glitches and spinning bars, level 3 corkscrews, level 4 panels that crumble away as you reach them, and from level 5 the tunnel has broken into floating pieces you jump between. You have three lives, and an extra one every third level. Your best score is kept in the browser.
 
+## The coin slot
+
+An Arcade Phantasm cabinet:
+
+- **C** inserts a coin. Coins are free and endless, so honest players pretend they're real money.
+- A game costs one coin to start.
+- When you run out of lives, **CONTINUE?** counts down from 10. A coin buys a life and you carry on right where
+  you were.
+- Credits carry over from one Arcade Phantasm cabinet to the next.
+- On a phone, tap **COIN**.
+
 ## Controls
 
 | Key | Action |

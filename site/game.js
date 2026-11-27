@@ -843,7 +843,18 @@
     F = Math.min(W * 0.75, H) * 0.62;
   }
 
+  // the coin slot (coin.js): a coin to start, a coin to carry on
+  Cabinet.init({
+    over: function () { return started && state === "over"; },
+    idle: function () { return !started || state === "over" || state === "attract"; },
+    resume: function () {
+      lives = 1; state = "play"; invulnT = INVULN; h = 0; vh = 0; grounded = true; reverseT = 0;
+      Sfx.music(true, level); updateHud();
+    }
+  });
+
   function start() {
+    if (!started && !Cabinet.pay()) return;
     if (started) return;
     started = true;
     splash.classList.add("gone");
@@ -857,7 +868,7 @@
     Sfx.music(!paused, level);
   }
 
-  function restart() { if (state === "over" && time - overT > 0.8) newGame(1); }
+  function restart() { if (state === "over" && time - overT > 0.8 && Cabinet.pay()) newGame(1); }
 
   function keyName(e) { return e.key.length === 1 ? e.key.toLowerCase() : e.key; }
   document.addEventListener("keydown", function (e) {
